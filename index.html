@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENGBOI (@SengBoi) — Gaming Creator & Streamer Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Chakra Petch', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-amber-500 selection:text-zinc-950 pb-24 md:pb-0 cyber-grid-bg">
+
+  <!-- Top Navigation -->
+  <header class="fixed top-0 inset-x-0 z-50 backdrop-blur-md bg-zinc-950/85 border-b border-zinc-800/90">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <!-- Gamer Brand -->
+      <a href="#home" class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-orange-500 to-red-600 text-zinc-950 flex items-center justify-center font-display font-bold text-lg shadow-lg shadow-amber-500/20">SB</span>
+        <div class="leading-none">
+          <span class="font-display font-bold text-lg tracking-wider block">SENGBOI</span>
+          <span class="text-[10px] font-mono text-amber-400">@SengBoi</span>
+        </div>
+      </a>
+
+      <!-- Desktop Centered Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#home" class="hover:text-amber-400 transition">Arena</a>
+        <a href="#videos" class="hover:text-amber-400 transition">Videos</a>
+        <a href="#games" class="hover:text-amber-400 transition">Games & Gear</a>
+        <a href="#collab" class="hover:text-amber-400 transition">Collab</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Edit Channel Stats -->
+        <button id="editChannelBtn" class="px-3 py-1.5 text-xs font-mono rounded-lg border border-amber-500/40 text-amber-400 hover:bg-amber-500/10 transition">
+          Edit Stats
+        </button>
+
+        <!-- Subscribe CTA -->
+        <a href="https://www.youtube.com/@SengBoi" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition shadow-md shadow-red-600/20">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+          Subscribe
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2 rounded-lg border border-zinc-800 hover:border-amber-500/50 text-zinc-200 transition">
+          <svg id="menuOpenIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menuCloseIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Centered Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="md:hidden max-h-0 opacity-0 overflow-hidden bg-zinc-950/95 backdrop-blur-xl border-b border-zinc-800">
+      <nav class="flex flex-col items-center justify-center text-center py-6 px-4 space-y-2.5">
+        <a href="#home" class="mobile-nav-link w-full max-w-xs py-2.5 rounded-xl text-base font-display font-bold tracking-wide text-zinc-100 hover:bg-amber-500/10 hover:text-amber-400 transition">Arena & Stats</a>
+        <a href="#videos" class="mobile-nav-link w-full max-w-xs py-2.5 rounded-xl text-base font-display font-bold tracking-wide text-zinc-100 hover:bg-amber-500/10 hover:text-amber-400 transition">Gameplay Videos</a>
+        <a href="#games" class="mobile-nav-link w-full max-w-xs py-2.5 rounded-xl text-base font-display font-bold tracking-wide text-zinc-100 hover:bg-amber-500/10 hover:text-amber-400 transition">Games & Gear</a>
+        <a href="#collab" class="mobile-nav-link w-full max-w-xs py-2.5 rounded-xl text-base font-display font-bold tracking-wide text-zinc-100 hover:bg-amber-500/10 hover:text-amber-400 transition">Squad & Collab</a>
+        <div class="pt-3 w-full max-w-xs border-t border-zinc-800 flex flex-col gap-2">
+          <a href="https://www.youtube.com/@SengBoi" target="_blank" rel="noopener noreferrer" class="mobile-nav-link w-full py-2.5 rounded-xl bg-red-600 text-white font-bold text-sm flex items-center justify-center gap-2">
+            YouTube @SengBoi
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Floating Centered Bottom Mobile Dock -->
+  <nav aria-label="Mobile Quick Navigation" class="md:hidden fixed bottom-3 inset-x-0 z-40 px-4 flex justify-center pointer-events-none">
+    <div class="pointer-events-auto flex items-center justify-around w-full max-w-sm px-2 py-2 rounded-2xl bg-zinc-900/95 backdrop-blur-lg border border-amber-500/35 shadow-2xl shadow-black/70">
+      <a href="#home" class="dock-link flex flex-col items-center justify-center px-3 py-1 text-[11px] font-mono font-bold text-amber-400 transition">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m-2-2v4m7-3h.01M18 13h.01"/></svg>
+        <span>Arena</span>
+      </a>
+      <a href="#videos" class="dock-link flex flex-col items-center justify-center px-3 py-1 text-[11px] font-mono font-bold text-zinc-400 hover:text-amber-400 transition">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>Videos</span>
+      </a>
+      <a href="#games" class="dock-link flex flex-col items-center justify-center px-3 py-1 text-[11px] font-mono font-bold text-zinc-400 hover:text-amber-400 transition">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        <span>Gear</span>
+      </a>
+      <a href="#collab" class="dock-link flex flex-col items-center justify-center px-3 py-1 text-[11px] font-mono font-bold text-zinc-400 hover:text-amber-400 transition">
+        <svg class="w-4 h-4 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Squad</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Hero Section (Centered Mobile-First Gamer Hub) -->
+  <section id="home" class="pt-28 sm:pt-36 pb-16 sm:pb-20 px-4 sm:px-6 max-w-5xl mx-auto text-center">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-mono bg-amber-500/10 border border-amber-500/35 text-amber-400 mb-6">
+      <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+      GAMING CREATOR • HIGHLIGHTS • GOOD VIBES
+    </div>
+
+    <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold uppercase tracking-tight leading-none mb-4">
+      Welcome to <span id="displayChannelName" class="gamer-gradient-text">SENGBOI</span>
+    </h1>
+
+    <p id="displayTagline" class="text-zinc-400 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed mb-8">
+      Action-packed gameplay, funny clutch moments, Roblox obby challenges, and daily gaming entertainment. Join the squad and level up the vibe!
+    </p>
+
+    <!-- Action Buttons -->
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 max-w-md sm:max-w-none mx-auto mb-12">
+      <a href="https://www.youtube.com/@SengBoi" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 text-zinc-950 font-display font-bold uppercase tracking-wider text-sm shadow-lg shadow-orange-500/25 hover:brightness-110 transition">
+        Watch on YouTube (@SengBoi)
+      </a>
+      <a href="#videos" class="w-full sm:w-auto px-8 py-3.5 rounded-xl border border-zinc-700 hover:border-amber-500 text-sm font-display font-bold uppercase tracking-wider transition">
+        Latest Highlights
+      </a>
+    </div>
+
+    <!-- Channel Milestones Grid (Centered 2x2 on Mobile, 4-col on Desktop) -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-5 max-w-4xl mx-auto">
+      <div class="cyber-card rounded-2xl p-4 sm:p-5 text-center">
+        <p id="statViews" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">10K+</p>
+        <p class="text-[11px] sm:text-xs font-mono text-zinc-400 uppercase mt-1">Total Views</p>
+      </div>
+      <div class="cyber-card rounded-2xl p-4 sm:p-5 text-center">
+        <p id="statSubs" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">100+</p>
+        <p class="text-[11px] sm:text-xs font-mono text-zinc-400 uppercase mt-1">Subscribers</p>
+      </div>
+      <div class="cyber-card rounded-2xl p-4 sm:p-5 text-center">
+        <p id="statVideos" class="font-display text-2xl sm:text-3xl font-bold text-amber-400">50+</p>
+        <p class="text-[11px] sm:text-xs font-mono text-zinc-400 uppercase mt-1">Gameplay Videos</p>
+      </div>
+      <div class="cyber-card rounded-2xl p-4 sm:p-5 text-center">
+        <p class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">100%</p>
+        <p class="text-[11px] sm:text-xs font-mono text-zinc-400 uppercase mt-1">Fun & Good Vibes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Gameplay & Highlights -->
+  <section id="videos" class="py-16 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+      <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Channel Highlights</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">Featured Gameplay</h2>
+
+      <!-- Centered Category Filter -->
+      <div class="flex flex-wrap items-center justify-center gap-2 mt-6" id="videoFilters">
+        <button data-filter="all" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-mono font-bold bg-amber-500 text-zinc-950 transition">All Clips</button>
+        <button data-filter="roblox" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500 transition">Roblox & Obby</button>
+        <button data-filter="action" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500 transition">Action & FPS</button>
+        <button data-filter="funny" class="filter-btn px-4 py-1.5 rounded-lg text-xs font-mono font-bold bg-zinc-900 text-zinc-300 border border-zinc-800 hover:border-amber-500 transition">Funny Moments</button>
+      </div>
+    </div>
+
+    <div id="videosGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Populated via JS -->
+    </div>
+  </section>
+
+  <!-- Games Roster & Creator Setup -->
+  <section id="games" class="py-16 sm:py-20 bg-zinc-900/50 border-y border-zinc-800/80 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Loadout</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-1">Main Games & Creator Gear</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="cyber-card rounded-2xl p-6 text-center">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto mb-4 font-display font-bold text-lg">01</div>
+          <h3 class="font-display text-xl font-bold uppercase mb-2">Roblox Adventures</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Parkour obstacle courses, multiplayer dance transitions, custom challenges, and community mini-games.</p>
+        </div>
+
+        <div class="cyber-card rounded-2xl p-6 text-center">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto mb-4 font-display font-bold text-lg">02</div>
+          <h3 class="font-display text-xl font-bold uppercase mb-2">Competitive & Action</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Fast-paced arena battles, clutch survival runs, and high-energy commentary clips.</p>
+        </div>
+
+        <div class="cyber-card rounded-2xl p-6 text-center">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center mx-auto mb-4 font-display font-bold text-lg">03</div>
+          <h3 class="font-display text-xl font-bold uppercase mb-2">Editing & Thumbnail Lab</h3>
+          <p class="text-sm text-zinc-400 leading-relaxed">Custom 1080p60 gameplay cuts, dynamic sound effects, and high-contrast Photoshop thumbnails.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Squad & Collab Section -->
+  <section id="collab" class="py-16 sm:py-20 px-4 sm:px-6 max-w-3xl mx-auto">
+    <div class="cyber-card rounded-3xl p-7 sm:p-12 text-center">
+      <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Join the Squad</span>
+      <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase mt-2 mb-3">Game Challenges & Collabs</h2>
+      <p class="text-zinc-400 text-sm sm:text-base max-w-md mx-auto mb-8">
+        Want to suggest a game challenge, team up for a multiplayer video, or discuss sponsorships? Drop a message below!
+      </p>
+
+      <form id="collabForm" class="max-w-md mx-auto space-y-4">
+        <input type="text" required placeholder="Your Gamer Tag / Name" class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm text-center focus:outline-none focus:border-amber-500" />
+        <select class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-300 text-sm text-center focus:outline-none focus:border-amber-500">
+          <option>Game Challenge Suggestion</option>
+          <option>YouTube / Stream Collab</option>
+          <option>Sponsor / Brand Inquiry</option>
+        </select>
+        <textarea rows="3" required placeholder="Tell me which game or challenge we should play next..." class="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-700 text-white text-sm text-center focus:outline-none focus:border-amber-500"></textarea>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-amber-400 via-orange-500 to-red-600 text-zinc-950 font-display font-bold uppercase tracking-wider text-sm hover:brightness-110 transition">
+          Send Challenge
+        </button>
+      </form>
+
+      <div id="collabSuccess" class="hidden mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-mono">
+        GG! Your message has been sent to the squad.
+      </div>
+
+      <!-- Social Links (YouTube & TikTok Hub) -->
+      <div class="mt-8 pt-6 border-t border-zinc-800 flex flex-wrap items-center justify-center gap-4 text-xs font-mono">
+        <a href="https://www.youtube.com/@SengBoi" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-red-600/15 border border-red-500/40 text-red-400 hover:bg-red-600 hover:text-white transition">
+          YouTube (@SengBoi)
+        </a>
+        <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-zinc-800 border border-zinc-700 text-zinc-200 hover:border-amber-400 transition">
+          TikTok
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Edit Channel Stats Modal -->
+  <div id="editStatsModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-xl font-bold uppercase">Update Channel Stats</h3>
+        <button id="closeStatsModalBtn" class="text-zinc-400 hover:text-white text-2xl">&times;</button>
+      </div>
+      <form id="statsForm" class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">Channel Name</label>
+          <input type="text" id="inputChannelName" class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Total Views</label>
+            <input type="text" id="inputViews" class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Subscribers</label>
+            <input type="text" id="inputSubs" class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 focus:outline-none focus:border-amber-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono text-zinc-400 mb-1">Videos</label>
+            <input type="text" id="inputVideos" class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 focus:outline-none focus:border-amber-500" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-mono text-zinc-400 mb-1">Bio / Tagline</label>
+          <textarea id="inputTagline" rows="2" class="w-full px-3 py-2 rounded-lg bg-zinc-800 border border-zinc-700 focus:outline-none focus:border-amber-500"></textarea>
+        </div>
+        <div class="flex justify-between pt-2">
+          <button type="button" id="resetStatsBtn" class="text-xs font-mono text-red-400 hover:underline">Reset Default</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-amber-500 text-zinc-950 font-display font-bold uppercase hover:bg-amber-400 transition">Save Stats</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-8 text-center text-xs font-mono text-zinc-500 border-t border-zinc-900 px-4">
+    <p>&copy; 2026 <span id="footerChannelName">SENGBOI</span> (@SengBoi). Powered by Good Vibes.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
